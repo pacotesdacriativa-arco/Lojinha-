@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lojinha Rosa 10</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(180deg,#ffe4f2,#fff);
+  color:#7a2857;
+}
+
+.hidden{display:none}
+
+.tela{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
+
+.box{
+  width:100%;
+  max-width:430px;
+  background:white;
+  border-radius:35px;
+  padding:35px 25px;
+  text-align:center;
+  box-shadow:0 15px 35px rgba(255,20,147,.18);
+}
+
+.logo{
+  font-size:65px;
+}
+
+h1,h2{
+  color:#d6007f;
+  text-align:center;
+}
+
+.sub{
+  text-align:center;
+  color:#a13a73;
+  font-weight:bold;
+}
+
+button{
+  border:none;
+  border-radius:18px;
+  padding:13px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btn{
+  width:100%;
+  margin-top:15px;
+  background:linear-gradient(135deg,#ff1493,#ff85cc);
+  color:white;
+  font-size:16px;
+  box-shadow:0 8px 22px rgba(255,20,147,.28);
+}
+
+.container{
+  max-width:480px;
+  margin:auto;
+  padding:22px;
+  min-height:100vh;
+}
+
+.loja{
+  background:linear-gradient(180deg,#fff,#ffe1f1);
+  border-radius:30px;
+  padding:20px;
+  box-shadow:0 12px 30px rgba(255,20,147,.18);
+}
+
+.placa{
+  background:#ff1493;
+  color:white;
+  padding:14px;
+  border-radius:22px;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  box-shadow:0 8px 20px rgba(255,20,147,.25);
+}
+
+.prateleira{
+  background:#fff7fb;
+  border:3px solid #ffc1df;
+  border-radius:24px;
+  padding:15px;
+  margin-top:20px;
+  box-shadow:inset 0 -8px 0 #ffd6ec;
+}
+
+.linha-produtos{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.produto{
+  background:white;
+  border:2px solid #ffd6ec;
+  border-radius:20px;
+  padding:14px 8px;
+  text-align:center;
+  box-shadow:0 6px 14px rgba(255,20,147,.12);
+}
+
+.emoji{
+  font-size:38px;
+}
+
+.nome{
+  font-weight:bold;
+  margin-top:6px;
+  color:#7a2857;
+}
+
+.preco{
+  color:#d6007f;
+  font-weight:bold;
+  margin-top:4px;
+}
+
+.produto button{
+  margin-top:8px;
+  width:100%;
+  background:#ff85cc;
+  color:white;
+}
+
+.balcao{
+  background:linear-gradient(135deg,#ffb6df,#fff);
+  border:3px solid white;
+  border-radius:28px;
+  padding:18px;
+  margin-top:22px;
+  box-shadow:0 10px 25px rgba(255,20,147,.20);
+}
+
+.item-carrinho{
+  background:white;
+  border-radius:14px;
+  padding:10px;
+  margin-top:8px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#7a2857;
+}
+
+.remover{
+  background:#ff4f8b;
+  color:white;
+  padding:6px 9px;
+  border-radius:10px;
+}
+
+.total{
+  text-align:center;
+  font-size:22px;
+  color:#d6007f;
+  font-weight:bold;
+  margin-top:12px;
+}
+
+footer{
+  text-align:center;
+  margin-top:18px;
+  font-size:12px;
+  color:#a13a73;
+}
+</style>
+</head>
+
+<body>
+
+<div class="tela" id="inicio">
+  <div class="box">
+    <div class="logo">🛍️</div>
+    <h1>Lojinha Rosa 10</h1>
+    <p class="sub">Maquiagem e autocuidado em uma lojinha fofa ✨</p>
+    <button class="btn" onclick="abrirLoja()">Entrar na lojinha 💖</button>
+  </div>
+</div>
+
+<div class="container hidden" id="app">
+
+  <div class="loja">
+
+    <div class="placa">Lojinha Rosa 10 💖</div>
+    <p class="sub">Escolha seus produtinhos favoritos</p>
+
+    <div class="prateleira">
+      <h2>Prateleira de Maquiagem</h2>
+      <div class="linha-produtos" id="produtosMaquiagem"></div>
+    </div>
+
+    <div class="prateleira">
+      <h2>Prateleira de Autocuidado</h2>
+      <div class="linha-produtos" id="produtosAuto"></div>
+    </div>
+
+    <div class="balcao">
+      <h2>Balcão do Pedido 🛒</h2>
+      <div id="carrinho"></div>
+      <div class="total" id="total">Total: R$0,00</div>
+      <button class="btn" onclick="finalizarPedido()">Finalizar pelo WhatsApp</button>
+    </div>
+
+  </div>
+
+  <footer>Lojinha Rosa 10 ✨</footer>
+
+</div>
+
+<script>
+let numeroWhatsApp = "5511951136640";
+
+const produtosMaquiagem = [
+  {nome:"Batom", preco:10, emoji:"💄"},
+  {nome:"Gloss", preco:10, emoji:"✨"},
+  {nome:"Blush", preco:10, emoji:"🌸"},
+  {nome:"Rímel", preco:10, emoji:"👁️"},
+  {nome:"Esponjinha", preco:10, emoji:"🧽"},
+  {nome:"Paleta mini", preco:10, emoji:"🎨"}
+];
+
+const produtosAuto = [
+  {nome:"Hidratante", preco:10, emoji:"🧴"},
+  {nome:"Sérum facial", preco:10, emoji:"💧"},
+  {nome:"Sabonete facial", preco:10, emoji:"🧼"},
+  {nome:"Máscara facial", preco:10, emoji:"🧖‍♀️"},
+  {nome:"Perfuminho", preco:10, emoji:"🌷"},
+  {nome:"Protetor solar", preco:10, emoji:"☀️"}
+];
+
+let carrinho = [];
+
+function abrirLoja(){
+  document.getElementById("inicio").style.display="none";
+  document.getElementById("app").classList.remove("hidden");
+  renderizarProdutos();
+  renderizarCarrinho();
+}
+
+function dinheiro(v){
+  return Number(v).toLocaleString("pt-BR", {
+    style:"currency",
+    currency:"BRL"
+  });
+}
+
+function renderizarProdutos(){
+  let boxM = document.getElementById("produtosMaquiagem");
+  let boxA = document.getElementById("produtosAuto");
+
+  boxM.innerHTML = "";
+  boxA.innerHTML = "";
+
+  produtosMaquiagem.forEach((p,i)=>{
+    boxM.innerHTML += criarProduto(p, "maquiagem", i);
+  });
+
+  produtosAuto.forEach((p,i)=>{
+    boxA.innerHTML += criarProduto(p, "auto", i);
+  });
+}
+
+function criarProduto(p,tipo,index){
+  return `
+    <div class="produto">
+      <div class="emoji">${p.emoji}</div>
+      <div class="nome">${p.nome}</div>
+      <div class="preco">${dinheiro(p.preco)}</div>
+      <button onclick="adicionarCarrinho('${tipo}',${index})">Comprar</button>
+    </div>
+  `;
+}
+
+function adicionarCarrinho(tipo,index){
+  let produto = tipo === "maquiagem" ? produtosMaquiagem[index] : produtosAuto[index];
+  carrinho.push(produto);
+  renderizarCarrinho();
+}
+
+function removerItem(index){
+  carrinho.splice(index,1);
+  renderizarCarrinho();
+}
+
+function renderizarCarrinho(){
+  let box = document.getElementById("carrinho");
+  let total = carrinho.reduce((s,p)=>s+p.preco,0);
+
+  if(carrinho.length === 0){
+    box.innerHTML = "<p class='sub'>Seu balcão ainda está vazio.</p>";
+  }else{
+    box.innerHTML = "";
+    carrinho.forEach((p,i)=>{
+      box.innerHTML += `
+        <div class="item-carrinho">
+          <span>${p.emoji} ${p.nome}</span>
+          <button class="remover" onclick="removerItem(${i})">x</button>
+        </div>
+      `;
+    });
+  }
+
+  document.getElementById("total").innerText = "Total: " + dinheiro(total);
+}
+
+function finalizarPedido(){
+  if(carrinho.length === 0){
+    alert("Escolha pelo menos um produto.");
+    return;
+  }
+
+  let lista = carrinho.map(p=>`${p.emoji} ${p.nome} - ${dinheiro(p.preco)}`).join("%0A");
+  let total = carrinho.reduce((s,p)=>s+p.preco,0);
+
+  let mensagem = `Olá! Gostaria de fazer um pedido na Lojinha Rosa 10 💖%0A%0A${lista}%0A%0ATotal: ${dinheiro(total)}`;
+
+  window.open(`https://wa.me/${numeroWhatsApp}?text=${mensagem}`,"_blank");
+}
+</script>
+
+</body>
+</html>
